@@ -3,49 +3,36 @@
 // ============================================================
 // Concepts: React.memo, useCallback, List & Keys, Array State
 //
-// TODO: Build a todo list where:
-//   - Users can add and delete todos
-//   - Each todo toggles completion
-//   - ExpensiveItem uses React.memo to avoid unnecessary re-renders
-//   - useCallback prevents recreating toggle/delete functions
+// TODO: Build a todo list where users can add, toggle, and delete
+//       items. Use React.memo to prevent unnecessary re-renders of
+//       each todo item, and useCallback for stable handler references.
 // ============================================================
 
-// TODO: Import useState, useCallback from 'react'
+// TODO: Import React, useState, useCallback from 'react'
 // HINT: import React, { useState, useCallback } from 'react';
 
-// ---------- ExpensiveItem (memoized) ----------
-// TODO: Wrap this component with React.memo so it only re-renders
-//       when its props actually change
+// ---------- ExpensiveItem ----------
+
+// TODO: Wrap this component with React.memo
 // HINT: const ExpensiveItem = React.memo(({ todo, onToggle, onDelete }) => { ... });
 
 function ExpensiveItem({ todo, onToggle, onDelete }) {
-  // Simulate expensive rendering
+  // (simulates a heavy render — leave this as-is)
   const start = performance.now();
   while (performance.now() - start < 2) { /* busy wait */ }
 
-  // TODO: Render:
-  //   - A checkbox that shows todo.completed status and calls onToggle
-  //   - The todo text (with line-through style if completed)
-  //   - A delete "X" button
-  // HINT: <li style={{ textDecoration: todo.completed ? 'line-through' : 'none' }}>
-  //         <input type="checkbox" checked={todo.completed} onChange={() => onToggle(todo.id)} />
-  //         {todo.text}
-  //         <button onClick={() => onDelete(todo.id)} style={{ marginLeft: 8, background: '#ef4444' }}>X</button>
-  //       </li>
-
   return (
     <li style={{ marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-      {/*
-        TODO: Render checkbox, text, and delete button
-      */}
+      {/* TODO: Render checkbox (checked={todo.completed}), todo text, and delete X button */}
+      {/* HINT: <input type="checkbox" checked={todo.completed} onChange={() => onToggle(todo.id)} /> */}
+      {/* HINT: <span style={{ textDecoration: todo.completed ? 'line-through' : 'none' }}>{todo.text}</span> */}
+      {/* HINT: <button onClick={() => onDelete(todo.id)} style={{ background: '#ef4444' }}>X</button> */}
     </li>
   );
 }
 
-// Wrap with React.memo
-// const ExpensiveItem = React.memo(ExpensiveItem);
-
 // ---------- OptimizedTodo ----------
+
 function getDefaultTodos() {
   return [
     { id: 1, text: 'Learn React', completed: false },
@@ -55,14 +42,12 @@ function getDefaultTodos() {
 }
 
 function OptimizedTodo() {
-  // TODO 1: Create state for todos array (use lazy init with getDefaultTodos)
+  // TODO 1: Create todos state (use lazy init with getDefaultTodos) and input state
   // HINT: const [todos, setTodos] = useState(getDefaultTodos);
-
-  // TODO 2: Create a new todo input state
   // HINT: const [input, setInput] = useState('');
 
-  // TODO 3: Create stable callbacks using useCallback:
-  //   - addTodo: adds a new todo with a unique id and the input text
+  // TODO 2: Create stable callbacks with useCallback
+  //   - addTodo: adds new todo with unique id, resets input
   //   - toggleTodo: toggles todo.completed by id
   //   - deleteTodo: removes todo by id
   // HINT: const addTodo = useCallback(() => {
@@ -81,21 +66,16 @@ function OptimizedTodo() {
     <div className="card">
       <h2>Optimized Todo List</h2>
 
-      {/* TODO: Input + Add button */}
-      {/* HINT: <input value={input} onChange={e => setInput(e.target.value)}
-                      onKeyDown={e => e.key === 'Enter' && addTodo()} /> */}
+      {/* TODO: Input field + Add button */}
+      {/* HINT: <input value={input} onChange={e => setInput(e.target.value)} */}
+      {/*        onKeyDown={e => e.key === 'Enter' && addTodo()} /> */}
       {/* HINT: <button onClick={addTodo}>Add</button> */}
 
-      {/* TODO: Render todo count */}
+      {/* TODO: Show count of remaining items */}
       {/* HINT: <p>{todos.filter(t => !t.completed).length} remaining</p> */}
 
-      {/* TODO: Map todos to ExpensiveItem components */}
-      {/* HINT: Use todos.map with a unique `key` prop (use todo.id) */}
-      {/* HINT: <ul style={{ listStyle: 'none', padding: 0 }}>
-               {todos.map(todo => (
-                 <ExpensiveItem key={todo.id} todo={todo} onToggle={toggleTodo} onDelete={deleteTodo} />
-               ))}
-             </ul> */}
+      {/* TODO: Render the list — map todos to ExpensiveItem with unique key */}
+      {/* HINT: {todos.map(todo => <ExpensiveItem key={todo.id} todo={todo} onToggle={toggleTodo} onDelete={deleteTodo} />)} */}
     </div>
   );
 }

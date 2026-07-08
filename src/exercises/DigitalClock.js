@@ -3,39 +3,37 @@
 // ============================================================
 // Concepts: useEffect, Cleanup, Dependencies, useRef, DOM Refs
 //
-// TODO: Build a digital clock that shows the current time (HH:MM:SS),
-//       updates every second, and has Start / Stop buttons.
-//       Bonus: Use a ref to manually style the clock DOM node.
+// TODO: Build a digital clock that:
+//   - Shows the current time (HH:MM:SS), updating every second
+//   - Has Start / Stop buttons
+//   - Uses useRef to color the clock text after mount
 // ============================================================
 
 // TODO: Import useState, useEffect, useRef from 'react'
 
 function DigitalClock() {
-  // TODO 1: Create state for current time (Date object) and running status
+  // TODO 1: Create state for time (Date object) and isRunning (boolean)
   // HINT: const [time, setTime] = useState(new Date());
   // HINT: const [isRunning, setIsRunning] = useState(true);
 
-  // TODO 2: Create a ref to attach to the clock <h1> element
+  // TODO 2: Create a ref to attach to the clock <h1>
   // HINT: const clockRef = useRef(null);
 
-  // TODO 3: Use useEffect to set up an interval that updates time every 1 second
-  //         - Only run the interval if isRunning is true
+  // TODO 3: useEffect to run an interval every 1 second
+  //         - Only run if isRunning is true
   //         - Return a cleanup function that clears the interval
   // HINT: useEffect(() => {
   //         if (!isRunning) return;
   //         const id = setInterval(() => setTime(new Date()), 1000);
   //         return () => clearInterval(id);
   //       }, [isRunning]);
-  // HINT: Dependency array [isRunning] — the effect re-runs when isRunning changes
 
-  // TODO 4: Use useEffect to set the clock's color via the DOM ref
-  //         - When mounted, set clockRef.current.style.color = '#4f46e5'
+  // TODO 4: useEffect to set clock color via the ref after mount
   // HINT: useEffect(() => {
   //         if (clockRef.current) clockRef.current.style.color = '#4f46e5';
   //       }, []);
-  // HINT: Empty dependency [] means it runs only once after mount
 
-  // TODO 5: Create start/stop handler functions
+  // TODO 5: Create start / stop handler functions
   // HINT: const start = () => setIsRunning(true);
   // HINT: const stop = () => setIsRunning(false);
 
@@ -43,7 +41,7 @@ function DigitalClock() {
     <div className="card" style={{ textAlign: 'center' }}>
       <h2>Digital Clock</h2>
 
-      {/* TODO: Display time formatted as HH:MM:SS */}
+      {/* TODO: Display time formatted as HH:MM:SS, attach the ref */}
       {/* HINT: <h1 ref={clockRef} style={{ fontSize: '3rem', fontFamily: 'monospace' }}> */}
       {/*         {time.toLocaleTimeString()} */}
       {/*       </h1> */}
