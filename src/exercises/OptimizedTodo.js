@@ -10,7 +10,7 @@ const ExpensiveItem = React.memo(({ todo, onToggle, onDelete }) => {
       <span style={{ textDecoration: todo.completed ? 'line-through' : 'none' }}>
         {todo.text}
       </span>
-      <button onClick={() => onDelete(todo.id)} style={{ marginLeft: 8, background: '#ef4444' }}>X</button>
+      <button onClick={() => onDelete(todo.id)} style={{ background: '#ef4444', color: '#fff', border: 'none', borderRadius: 4, padding: '0.25rem 0.5rem', cursor: 'pointer' }}>X</button>
     </li>
   );
 });
